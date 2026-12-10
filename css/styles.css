@@ -1,0 +1,201 @@
+/* ==========================================================================
+   LABORATÓRIO PRÁTICO • AULA 25: LOCALSTORAGE & JSON
+   SENAI MG • Curso Técnico em Programação para Internet
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0a0f1d;
+  --bg-card: #111827;
+  --bg-card-alt: #1a2234;
+  --border: #243048;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --cyan: #38bdf8;
+  --green: #22c55e;
+  --red: #ef4444;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body.tema-claro {
+  --bg-dark: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-alt: #e2e8f0;
+  --border: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px;
+  display: flex;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 32px;
+  text-align: center;
+}
+
+.header-tag {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: #0284c7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  margin-bottom: 10px;
+}
+
+body:not(.tema-claro) .header-tag { color: var(--cyan); }
+
+.app-header h1 { font-size: 25px; margin-bottom: 8px; }
+.subtitle { color: var(--text-muted); font-size: 13.5px; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #0284c7;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+body:not(.tema-claro) code { color: #7dd3fc; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card-base {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #0284c7;
+}
+
+body:not(.tema-claro) .card-label { color: var(--cyan); }
+
+.card-base h2 { font-size: 18px; }
+.card-desc { font-size: 13px; color: var(--text-muted); }
+
+.row-input, .row-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 180px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.input-field:focus { border-color: var(--cyan); }
+
+.btn-primary, .btn-secondary, .btn-submit, .btn-danger {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-secondary { background: var(--bg-card-alt); color: var(--text-main); border: 1px solid var(--border); }
+.btn-submit { background: #16a34a; color: #fff; }
+.btn-danger { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+.status-linha { font-size: 13.5px; color: var(--text-muted); }
+.status-linha strong { color: var(--green); }
+.hint-text { font-size: 12px; color: var(--text-dim); }
+
+.lista-notas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-notas:empty::before {
+  content: 'Nenhuma anotação salva ainda.';
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.nota-item {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.app-footer .muted { color: var(--text-dim); font-size: 11px; margin-top: 4px; }

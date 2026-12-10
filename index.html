@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório Prático • Aula 25: localStorage e JSON - SENAI MG</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- CABEÇALHO -->
+    <header class="app-header">
+      <div class="header-tag">SENAI MG • CURSO TÉCNICO EM PROGRAMAÇÃO PARA INTERNET</div>
+      <h1>Aula 25 • Persistência no Navegador (localStorage &amp; JSON)</h1>
+      <p class="subtitle">Prática ativa em 4 blocos: <code>setItem</code>, <code>getItem</code>, <code>removeItem</code>, <code>JSON.stringify</code> e <code>JSON.parse</code>.</p>
+    </header>
+
+    <!-- BLOCO 1 E BLOCO 2 -->
+    <section class="grid-2">
+      <!-- Bloco 1: Texto simples no localStorage -->
+      <article class="card-base">
+        <span class="card-label">Bloco 1 • setItem() &amp; getItem()</span>
+        <h2>👤 Apelido Persistente</h2>
+        <p class="card-desc">Salve seu apelido no navegador e recarregue a página (F5) para comprovar que ele não some:</p>
+        <div class="row-input">
+          <input id="input-apelido" class="input-field" type="text" placeholder="Digite seu apelido...">
+          <button id="btn-salvar-apelido" class="btn-primary" type="button">Salvar</button>
+        </div>
+        <p class="status-linha">Usuário salvo: <strong id="apelido-salvo">Visitante</strong></p>
+      </article>
+
+      <!-- Bloco 2: Preferência de Tema & removeItem -->
+      <article class="card-base">
+        <span class="card-label">Bloco 2 • Preferências &amp; removeItem()</span>
+        <h2>🌓 Tema e Limpeza de Chave</h2>
+        <p class="card-desc">Alterne o tema visual salvando a escolha no <code>localStorage</code> ou apague o apelido salvo:</p>
+        <div class="row-actions">
+          <button id="btn-tema" class="btn-secondary" type="button">Alternar Tema Claro/Escuro</button>
+          <button id="btn-limpar-apelido" class="btn-danger" type="button">Apagar Apelido</button>
+        </div>
+        <p class="hint-text">💡 Abra o DevTools (F12) → aba <strong>Application</strong> → <strong>Local Storage</strong> para ver as chaves ao vivo!</p>
+      </article>
+    </section>
+
+    <!-- BLOCO 3 E BLOCO 4: LISTA DE ANOTAÇÕES COM JSON -->
+    <section class="card-base">
+      <div class="card-header-row">
+        <div>
+          <span class="card-label">Blocos 3 e 4 • JSON.stringify(), JSON.parse() &amp; Persistência de Arrays</span>
+          <h2>📝 Bloco de Notas Rápidas (<span id="total-anotacoes">0</span>)</h2>
+        </div>
+        <button id="btn-limpar-notas" class="btn-danger" type="button">Limpar Todas as Notas</button>
+      </div>
+      <p class="card-desc">Adicione anotações abaixo. Elas devem ser salvas em um Array no <code>localStorage</code> e restauradas ao recarregar:</p>
+
+      <form id="form-anotacao" class="row-input" novalidate>
+        <input id="input-anotacao" class="input-field" type="text" placeholder="Escreva uma anotação importante...">
+        <button type="submit" class="btn-submit">Adicionar Nota</button>
+      </form>
+
+      <ul id="lista-anotacoes" class="lista-notas"></ul>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="app-footer">
+      <p>Desenvolvimento Front-End • Aula 25 (07/12/2026) • Web Storage API &amp; JSON</p>
+      <p class="muted">SENAI Minas Gerais • Curso Técnico em Programação para Internet</p>
+    </footer>
+
+  </div>
+</body>
+</html>
