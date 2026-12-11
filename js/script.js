@@ -21,25 +21,25 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 1 abaixo:
-  const inputapleido = document. querySelector("input-apelido");
-  const btnsalvarapelido = document.querySelector("btn-salvar-apelido");
-  const apelidosalvo = document . querySelector("apelido-salvo")
 
-   btnsalvarapelido.addEventListener ("click",function() {
+// ATIVIDADE 1.1;
+const inputApelido = document.querySelector("#input-apelido");
+const btnSalvarApelido = document.querySelector("#btn-salvar-apelido");
+const apelidoSalvo = document.querySelector("#apelido-salvo");
 
-  const apelido = inputapelido.value.trim();
-  if(apelido !=="") {
-  localStorage.setItem("apelidousuario",apelido)
+btnSalvarApelido.addEventListener("click", function () {
+  const apelido = inputApelido.value.trim();
 
-  apelidosalvo.textContent = apelido;
+  if (apelido !== "") {
+    localStorage.setItem("apelidoUsuario", apelido);
+    apelidoSalvo.textContent = apelido;
+  }
+});
 
-    }
-      })
-
-   const apelidoexistente = localStorage.getItem("apelidousuario");
-   if (apelidoexistente) {
-    apelidosalvo.textContent=apelidoexistente;
-   }
+const apelidoExistente = localStorage.getItem("apelidoUsuario");
+if (apelidoExistente) {
+  apelidoSalvo.textContent = apelidoExistente;
+}
 
 
 /* ==========================================================================
@@ -59,8 +59,29 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 2 abaixo:
+const btnLimparApelido = document.querySelector("#btn-limpar-apelido");
+const btnTema = document.querySelector("#btn-tema");
 
+btnLimparApelido.addEventListener("click", function () {
+  localStorage.removeItem("apelidoUsuario");
+  apelidoSalvo.textContent = "Visitante";
+});
 
+const temaPreferido = localStorage.getItem("temaPreferido");
+
+if (temaPreferido === "claro") {
+  document.body.classList.add("tema-claro");
+}
+
+btnTema.addEventListener("click", function () {
+  document.body.classList.toggle("tema-claro");
+
+  if (document.body.classList.contains("tema-claro")) {
+    localStorage.setItem("temaPreferido", "claro");
+  } else {
+    localStorage.setItem("temaPreferido", "escuro");
+  }
+});
 
 
 
@@ -83,8 +104,41 @@
 
 // Escreva o código do Bloco 3 abaixo:
 
+const formAnotacao = document.querySelector("#form-anotacao");
+const inputAnotacao = document.querySelector("#input-anotacao");
+const listaAnotacoes = document.querySelector("#lista-anotacoes");
+const totalAnotacoes = document.querySelector("#total-anotacoes");
+ 
+let notas = JSON.parse(localStorage.getItem("minhasNotas")) || [];
+
+function renderizarNotas(){
+  listaAnotacoes.innerHTML = "";
+ 
+  notas.forEach(function (nota) {
+    const item = document.createElement("li");
+    item.classList.add("nota-item");
+    item.textContent = nota;
+    listaAnotacoes.appendChild(item);
+  });
+
+  totalAnotacoes.textContent = notas.length;
+}
 
 
+formAnotacao.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const textoNota = inputAnotacao.value.trim();
+
+  if (textoNota !== "") {
+    notas.push(textoNota);
+    localStorage.setItem("minhasNotas", JSON.stringify(notas));
+    formAnotacao.reset();
+    renderizarNotas();
+  }
+});
+
+renderizarNotas();
 
 
 /* ==========================================================================
@@ -98,4 +152,12 @@
 
 // Escreva o código do Bloco 4 abaixo:
 
+ const btnLimparNotas = document.querySelector("#btn-limpar-notas");
 
+ btnLimparNotas.addEventListener("click",function() {
+  notas = [];
+
+  localStorage.removeItem("minhasNotas");
+
+  renderizarNotas();
+ });
